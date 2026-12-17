@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly Engulfing at Camarilla S3</title>
+<style>
+:root{--bg:#0f1419;--card:#1a2129;--tx:#e6edf3;--mu:#8b98a5;--ac:#3fb950;--rd:#f85149;--bd:#2b3640}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif;padding:12px;max-width:760px;margin:auto}
+h1{font-size:19px;margin:4px 0}.mu{color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.g div{background:#121820;border-radius:6px;padding:6px;text-align:center}.g b{display:block;font-size:14px}.g span{font-size:11px;color:var(--mu)}
+.t{color:var(--ac)}.s{color:var(--rd)}.badge{background:#1f3a2a;color:var(--ac);border-radius:6px;padding:2px 8px;font-size:12px}
+a{color:#58a6ff}
+</style></head><body>
+<h1>Weekly Bullish Engulfing at Camarilla S3</h1>
+<div class="mu" id="meta"></div>
+<div class="mu" id="rule"></div>
+<div id="sig"></div>
+<script id="data" type="application/json">{"generated": "Thu 17 Dec 2026", "scanned": 499, "total": 500, "risk": 500, "rr": 2, "tol": 1.0, "signals": [{"symbol": "KPITTECH", "week": "11 Dec 2026", "close": 558.5, "S3": 504.73, "S4": 498.06, "dist": 0.25, "entry": 599.0, "stop": 506.0, "target": 785.0, "risk_pct": 15.5, "qty": 5}, {"symbol": "ASAHIINDIA", "week": "11 Dec 2026", "close": 1222.1, "S3": 1149.98, "S4": 1135.16, "dist": 0.44, "entry": 1249.8, "stop": 1155.0, "target": 1439.4, "risk_pct": 7.6, "qty": 5}, {"symbol": "PIDILITIND", "week": "11 Dec 2026", "close": 1638.0, "S3": 1540.09, "S4": 1523.79, "dist": -0.46, "entry": 1641.5, "stop": 1533.0, "target": 1858.5, "risk_pct": 6.6, "qty": 4}, {"symbol": "TITAN", "week": "11 Dec 2026", "close": 4811.8, "S3": 4514.77, "S4": 4454.55, "dist": 0.51, "entry": 4929.9, "stop": 4538.0, "target": 5713.7, "risk_pct": 7.9, "qty": 1}, {"symbol": "CGCL", "week": "11 Dec 2026", "close": 247.25, "S3": 210.1, "S4": 205.02, "dist": 0.68, "entry": 248.8, "stop": 211.52, "target": 323.36, "risk_pct": 15.0, "qty": 13}, {"symbol": "CENTRALBK", "week": "11 Dec 2026", "close": 35.6, "S3": 32.3, "S4": 31.71, "dist": -0.78, "entry": 36.44, "stop": 32.05, "target": 45.22, "risk_pct": 12.0, "qty": 113}, {"symbol": "EMBASSY", "week": "11 Dec 2026", "close": 432.05, "S3": 420.45, "S4": 417.86, "dist": -0.82, "entry": 434.75, "stop": 417.0, "target": 470.25, "risk_pct": 4.1, "qty": 28}, {"symbol": "HINDPETRO", "week": "11 Dec 2026", "close": 393.5, "S3": 373.82, "S4": 367.99, "dist": -1.12, "entry": 396.0, "stop": 369.65, "target": 448.7, "risk_pct": 6.7, "qty": 18}, {"symbol": "EICHERMOT", "week": "11 Dec 2026", "close": 8301.0, "S3": 8001.82, "S4": 7903.65, "dist": -1.39, "entry": 8400.0, "stop": 7890.5, "target": 9419.0, "risk_pct": 6.1, "qty": 0}, {"symbol": "NAUKRI", "week": "11 Dec 2026", "close": 1275.0, "S3": 1190.74, "S4": 1174.07, "dist": -1.91, "entry": 1306.4, "stop": 1168.0, "target": 1583.2, "risk_pct": 10.6, "qty": 3}], "week": "11 Dec 2026"}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const f=n=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+document.getElementById('meta').textContent=`Updated ${D.generated} | ${D.scanned} of ${D.total} stocks scanned | ${D.signals.length} signal${D.signals.length==1?'':'s'}`;
+document.getElementById('rule').textContent=`Green weekly candle engulfs the previous red one, low within the weekly S3-S4 zone (\u00b1${D.tol}%), close above S3. Risk \u20b9${D.risk} per trade, target 1:${D.rr}. Sorted by closeness to S3.`;
+const box=document.getElementById('sig');
+if(!D.signals.length)box.innerHTML='<div class="card mu">No stocks matched this week.</div>';
+D.signals.forEach(x=>{
+ const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<div class="row"><b>${x.symbol}</b><span class="badge">Week ending ${x.week}</span></div>
+ <div class="mu">Close \u20b9${f(x.close)} | S3 \u20b9${f(x.S3)} | S4 \u20b9${f(x.S4)} | low ${x.dist>=0?'+':''}${x.dist}% from S3</div>
+ <div class="g"><div><b>\u20b9${f(x.entry)}</b><span>Entry (high)</span></div><div><b class="s">\u20b9${f(x.stop)}</b><span>Stop (${x.risk_pct}%)</span></div><div><b class="t">\u20b9${f(x.target)}</b><span>Target 1:${D.rr}</span></div></div>
+ <div style="margin-top:8px">Qty for \u20b9${D.risk} risk: <b>${x.qty}</b></div>`;
+ box.appendChild(c);
+});
+</script></body></html>
